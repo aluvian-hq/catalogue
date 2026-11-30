@@ -31,6 +31,11 @@ entries:
   digest: sha256:32cb2b40fd042fefd7dbd8f242121771f7e4d332d5041e327be3f1dcc15a3ed6
   trustTier: platform
   listed: false
+- name: granola-agent-bridge-ee
+  version: 0.1.0
+  edition: ee
+  digest: sha256:1e7b8e8c1cef2b39803a1471e311b367d86c9bb481a4cf9c5ed5fb8f6efabd23
+  trustTier: certified
 - name: locksmith-ee
   version: 0.1.0-main.b4ad2c0
   edition: ee
