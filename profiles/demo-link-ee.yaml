@@ -33,12 +33,12 @@ spec:
   # service call the rest.
   launch: tile
   trustTier: certified
-  version: "0.1.0-main.660ac1e"
+  version: "0.1.1-main.2b0c33b"
   package:
     chart:
       repository: "oci://registry.aluvian.io/aluvian-hq/charts"
       name: demo-link
-      version: "0.1.0-main.660ac1e"
+      version: "0.1.1-main.2b0c33b"
     valueMapping:
       database:
         hostKey: database.host
@@ -65,7 +65,7 @@ spec:
           format: token
           valuePath: intake.token
   requires:
-    platform: ">=0.5.5"
+    platform: ">=0.5"
     services:
       # The sign-ups kept until the commerce service has read them.
       database:
