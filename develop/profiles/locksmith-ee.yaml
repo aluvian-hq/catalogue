@@ -23,12 +23,12 @@ spec:
   # Platform trust: it asks the rights check whether a person holds
   # break_glass (rights.breakGlass), and is handed the edge's token.
   trustTier: platform
-  version: "0.1.0-main.660ac1e"
+  version: "0.1.1-main.2b0c33b"
   package:
     chart:
       repository: "oci://registry.aluvian.io/aluvian-hq/charts"
       name: locksmith
-      version: "0.1.0-main.660ac1e"
+      version: "0.1.1-main.2b0c33b"
     valueMapping:
       platform:
         issuerKey: platform.issuer
@@ -45,7 +45,7 @@ spec:
   requires:
     # The first platform line whose rights check asks the break-glass
     # question (gentian-org/gentian-os#1074).
-    platform: ">=0.5.2"
+    platform: ">=0.5"
     services:
       rights:
         breakGlass: true

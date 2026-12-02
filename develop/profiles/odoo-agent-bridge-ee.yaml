@@ -26,9 +26,9 @@ spec:
   # Nobody opens it: agents call it.
   launch: none
   trustTier: certified
-  version: "0.1.0-main.660ac1e"
+  version: "0.1.1-main.2b0c33b"
   requires:
-    platform: ">=0.5.5"
+    platform: ">=0.5"
   bridge:
     app:
       profile: odoo-base-ce
@@ -91,7 +91,7 @@ spec:
     chart:
       repository: "oci://registry.aluvian.io/aluvian-hq/charts"
       name: odoo-agent-bridge
-      version: "0.1.0-main.660ac1e"
+      version: "0.1.1-main.2b0c33b"
     extraValues:
       # The Service callers reach the agent bridge at.
       fullnameOverride: odoo-agent-bridge
