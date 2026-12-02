@@ -1,7 +1,7 @@
 # The evidence store: the destination of a cluster's audit records, sold as
 # part of the enterprise edition. It keeps the audit stream in a bucket nobody
 # can alter, signs what it kept each day, and serves the records to who the
-# platform says may read them (docs/evidence-store.md). Switched on, and read,
+# platform says may read them (docs/concepts/evidence-store.md). Switched on, and read,
 # in the platform tenant's Operations Console.
 #
 # The chart and image are private packages of ghcr.io/aluvian-hq, pulled
@@ -27,7 +27,7 @@ spec:
   # (logDestination), asks who may audit and configure the cluster
   # (rights.audit), and its read API is handed the edge's token.
   trustTier: platform
-  version: "0.1.0-main.ec1c1f3"
+  version: "0.1.0-main.19d49cf"
   # In the platform tenant, from the moment that tenant holds this app's
   # credential. It stays when the credential goes: the archive and the key
   # that signs it are not to be taken away by a credential lapsing.
@@ -38,12 +38,12 @@ spec:
     chart:
       repository: "oci://registry.aluvian.io/aluvian-hq/charts"
       name: evidence
-      version: "0.1.0-main.ec1c1f3"
+      version: "0.1.0-main.19d49cf"
     # The one build the image may run at. Publishing replaces this digest
     # with that of the image built with this commit, here and in extraValues.
     images:
       - repository: registry.aluvian.io/aluvian-hq/gentian-evidence-api
-        digest: sha256:99b831c30003ae585bb81682f6b4ca8cd42052d3a8c62b5c1ce5e39c1b5997b6
+        digest: sha256:d3743c85fb7020733cbb08335c0b7506b72b31d2b49e3d451f0a37d5573828ae
     valueMapping:
       platform:
         # Who a reader is: the issuer and the audience of the zone's token,
@@ -67,7 +67,7 @@ spec:
       api:
         image:
           repository: registry.aluvian.io/aluvian-hq/gentian-evidence-api
-          digest: sha256:99b831c30003ae585bb81682f6b4ca8cd42052d3a8c62b5c1ce5e39c1b5997b6
+          digest: sha256:d3743c85fb7020733cbb08335c0b7506b72b31d2b49e3d451f0a37d5573828ae
       rightsCheck:
         secretName: rights-check-evidence-store-ee
       logDestination:
