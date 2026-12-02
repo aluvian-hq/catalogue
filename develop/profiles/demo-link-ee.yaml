@@ -1,0 +1,105 @@
+# The demo link: the Gentian demo's one connection to Aluvian, an app of the
+# demo workspace on gentian.cloud (services/demo-link).
+#
+# The workspace names it as the component told of every confirmed sign-up
+# (spec.signUp.notify.component: demo-link-ee): the platform posts each,
+# with the address and the consents the person gave, signed with the key it
+# writes for this app (Secret sign-ups-demo-link-ee). It keeps each once as
+# an intake request of kind demo-sign-up, and the commerce service on the
+# Aluvian cluster reads them through its intake, behind the intake token,
+# and makes a lead of each (aluvian.intake). It never calls the commerce
+# service and holds nothing that reaches it.
+#
+# On the demo desktop it is the Keep my account tile: a visitor's confirmed
+# address, from the session, handed in as keep-account; the commerce service
+# has the customers account made and writes back the link that sets its
+# password (gentian-os #1403), and the page sends the browser on.
+#
+# Not offered in the store: installed in the demo workspace by its
+# administrator. The chart and image are private packages of
+# ghcr.io/aluvian-hq, pulled through registry.aluvian.io.
+apiVersion: gentianos.io/v1alpha1
+kind: ComponentProfile
+metadata:
+  name: demo-link-ee
+  labels:
+    gentianos.io/profile-name: demo-link-ee
+    gentianos.io/profile-edition: ee
+  annotations:
+    gentianos.io/store-listed: "false"
+spec:
+  classes: [app]
+  # The demo desktop's Keep my account tile; the platform and the commerce
+  # service call the rest.
+  launch: tile
+  trustTier: certified
+  version: "0.1.0-main.19d49cf"
+  package:
+    chart:
+      repository: "oci://registry.aluvian.io/aluvian-hq/charts"
+      name: demo-link
+      version: "0.1.0-main.19d49cf"
+    valueMapping:
+      database:
+        hostKey: database.host
+        portKey: database.port
+        nameKey: database.name
+        userKey: database.user
+        passwordKey: database.password
+    extraValues:
+      # The Service the platform posts to and the exposure routes to.
+      fullnameOverride: demo-link
+      image:
+        repository: registry.aluvian.io/aluvian-hq/demo-link
+      # The platform's key for this app: sign-ups-<this component's name>.
+      signUpsSecret: sign-ups-demo-link-ee
+  credentials:
+    - name: intake
+      displayName: Demo intake token
+      description: >-
+        The token the commerce service on the Aluvian cluster reads the demo's
+        sign-ups with. The same value as the token of the commerce service's
+        INTAKE_SURFACES entry for this surface (openssl rand -hex 32).
+      fields:
+        - key: token
+          format: token
+          valuePath: intake.token
+  requires:
+    platform: ">=0.5.5"
+    services:
+      # The sign-ups kept until the commerce service has read them.
+      database:
+        engine: postgresql
+      # Told of every confirmed sign-up of the workspace that names it.
+      signUps:
+        service: demo-link
+        port: 8000
+        path: /sign-ups
+  expose:
+    # The intake, for the commerce service on the Aluvian cluster: a
+    # machine's address, no session; the app checks the intake token itself.
+    # Only /intake is routed; the sign-ups are posted inside the cluster.
+    - name: intake
+      surface: perimeter
+      authMode: none
+      subDomain: demo-intake
+      paths: [/intake]
+      backend: { service: demo-link, port: 8000 }
+    # Keep my account, for the demo's signed-in visitors: the edge's
+    # session, which hands the app who the person is and their confirmed
+    # address (x-gentian-subject, x-gentian-email). Only /keep is routed.
+    - name: keep
+      surface: gateway
+      authMode: oidc
+      subDomain: keep
+      paths: [/keep]
+      backend: { service: demo-link, port: 8000 }
+      tile:
+        displayName: Keep my account
+        displayNames:
+          de_DE: Konto behalten
+          en_US: Keep my account
+        description: Keep an Aluvian account after the demo.
+        logo: data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAIAAAACACAIAAABMXPacAAABcElEQVR42u3cwQ3CQAxFQfdJCamHekMNCBR/rwe9M1E8yiW72bpebzVWRgAAgAAAEAAAAgBAAAAIAAABACAAAAQAgAAAEAAAAgBAAAAIAAABACAAAAQAwEPd3/wA9Mx9nESdOvcpErVk+rEGtWT0sQy1bfppBrVt9GkMtXb6IQa1efoJBrV8+u0GZfq9BgC2Atx5v0UA/53aaIN5AL1/fgLAM9OZYlAjpj/lcmcCjLviUQBzL5oI0DiIWINcgCVLygDWACTcf6ABgObXG4kAJ72DAgAAAAAAAOYAHLYW5AnwBAAAAAAAAADeBQHY/TbUegAAANaE7YqwLcW+IDvjNgPYG2p3tO3pvg/whUzI9H0j1jx9ALsBfCfsS/nm6TsrwlkRTkvJOTnncl7QEoOo+3VmHICnDDJv07mhAIYv6i4CODIAAAAIAAABACAAAAQAgAAAEAAAAgBAAAAIAAABACAAAAQAgAAAEAAAAgBAP/YBAbKDWqgmEKMAAAAASUVORK5CYII=
+        path: /keep
+        relation: can_launch
