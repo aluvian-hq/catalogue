@@ -28,12 +28,12 @@ spec:
   trustTier: certified
   # The chart version Voles' CI published, pinned: provider-helm never
   # upgrades a release whose chart version string did not change.
-  version: "0.1.0-develop.35d00ed"
+  version: "0.1.0-develop.e385b03"
   package:
     chart:
       repository: "oci://registry.aluvian.io/aluvian-hq/charts"
       name: voles
-      version: "0.1.0-develop.35d00ed"
+      version: "0.1.0-develop.e385b03"
     valueMapping:
       # The cluster's model gateway and Voles' own key there: the editor
       # offers the models the tenant may use, and the runner asks them.
@@ -123,7 +123,7 @@ spec:
         kind: group
         name: admin
       syncJob:
-        image: registry.aluvian.io/aluvian-hq/voles-api:35d00ed
+        image: registry.aluvian.io/aluvian-hq/voles-api:e385b03
         serviceAccountName: voles
         envFrom:
           - voles-app-admins
@@ -185,6 +185,17 @@ spec:
     - contract: tool-calls
       provider: chaperone-ee
       capabilities: [actions]
+  # A graph that takes calls, for a service of the same tenant: the API's
+  # port, reached in the tenant's namespace once the tenant's administrator
+  # grants that service the contract. The address alone: every call is
+  # checked against the call key the graph's person made for its trigger,
+  # and only the call routes (/api/v1/calls) take one.
+  provides:
+    - name: voles-calls
+      protocol: http-json
+      endpoint:
+        service: voles-api
+        port: 8000
   # Installed together with Voles where the tenant does not have them,
   # and removed with it: the process engine, and what a program or an agent
   # reaches the tenant's apps through -- the chaperone every tool call
