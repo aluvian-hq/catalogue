@@ -2,45 +2,45 @@
 # The technical half of this catalog. Presentation is the App Store's.
 entries:
 - name: alert-router-ee
-  version: 0.1.0-main.c7ab800
+  version: 0.1.0-main.d8f4ca3
   edition: ee
-  digest: sha256:57cb7e7961840523918a97adfd2fa825de6add3eaa2a1fe4c2138f80b1bd1cd8
+  digest: sha256:5717218baceabdba5dbb357b642bb6a41ba6c85a0f9a250356eac7d4cd8fb16d
   trustTier: platform
   listed: false
 - name: aluvian-center-pe
-  version: 0.1.0-main.c7ab800
+  version: 0.1.0-main.d8f4ca3
   edition: pe
-  digest: sha256:a3efa79aebc2bc69a05dada87f0526798d19b46121e17690fddb2acbd991be8b
+  digest: sha256:46fa11ee76778fce02dd75a3c5baa08b07b33c08902b7b96069505c3b84debec
   trustTier: platform
   listed: false
 - name: app-store-pe
-  version: 0.1.0-main.c7ab800
+  version: 0.1.0-main.d8f4ca3
   edition: pe
-  digest: sha256:73065caa7ecbf051bab2ac88ad933da93ead467d631a703164904e1a938ec3e1
+  digest: sha256:945a9b0ae33e12f47f9dbfd63a177237cce101cb95a987b27ea79e430cee9f2e
   trustTier: platform
   listed: false
 - name: backup-scheduler-ee
-  version: 0.1.0-main.c7ab800
+  version: 0.1.0-main.d8f4ca3
   edition: ee
-  digest: sha256:158aaa98c67cc19986a4c8da61ce48762a8117e39aa0a7e5cdb0853bf277c1be
+  digest: sha256:d760f7f7606aab49b17bdafe17d0e880f350704796c927e981843c72d68be88d
   trustTier: platform
   listed: false
 - name: chaperone-ee
-  version: 0.1.0-main.c7ab800
+  version: 0.1.0-main.d8f4ca3
   edition: ee
-  digest: sha256:075d59dc61a49697b16375020397c0e5ab1556be34ef9de0adb6a5db1ac17712
+  digest: sha256:7c1d545729c8352362cea59ca0370ead02b774ba28d4dca052b2b0591b0b803c
   trustTier: platform
   listed: false
 - name: demo-link-ee
-  version: 0.1.0-main.c7ab800
+  version: 0.1.0-main.d8f4ca3
   edition: ee
-  digest: sha256:6cba134d03be63370018e0cc3f24b6a9665fe80ab3da8aeb1b2279555ff33257
+  digest: sha256:d72a6f00c89845e669b0159c0bc83d39c2d65b176d090cdf03d7bb4fe64dc3ae
   trustTier: certified
   listed: false
 - name: evidence-store-ee
-  version: 0.1.0-main.c7ab800
+  version: 0.1.0-main.d8f4ca3
   edition: ee
-  digest: sha256:46916163276a86476d31c433419836cdd9e055ca49798930ed84ff442eb5b7e4
+  digest: sha256:e319ce416695ed836d18359db85b70db04a5ba6608cefc4f7d12c302ef9255fb
   trustTier: platform
   listed: false
 - name: granola-agent-bridge-ee
@@ -49,58 +49,58 @@ entries:
   digest: sha256:1e7b8e8c1cef2b39803a1471e311b367d86c9bb481a4cf9c5ed5fb8f6efabd23
   trustTier: certified
 - name: gym-agent-bridge-ee
-  version: 0.1.0-main.c7ab800
+  version: 0.1.0-main.d8f4ca3
   edition: ee
-  digest: sha256:b4d0e8c599db38c4c23cb45d80d45af8a1b64bf7181c19bbf41fb94fee7af3e9
+  digest: sha256:6bd6c0156c1a720c166969332a0013638e110e5782887620b632b99afe7a9077
   trustTier: certified
 - name: locksmith-ee
-  version: 0.1.0-main.c7ab800
+  version: 0.1.0-main.d8f4ca3
   edition: ee
-  digest: sha256:c59d9d2850deecf8fd5289a31fc347d3f2f9ef1c1137ad834b1cdc50ac7b4304
+  digest: sha256:c460df75ae75c5ba6eeb6e9c3452a200dd4117cd169502c37f888b62e0ba43e9
   trustTier: platform
   listed: false
 - name: mail-agent-bridge-ee
-  version: 0.1.0-main.c7ab800
+  version: 0.1.0-main.d8f4ca3
   edition: ee
-  digest: sha256:77d52fdf505e9aa3fa3a95a646ee37a26f63701b2845c3f30a9aac5ee80c8c29
+  digest: sha256:96d56185c82f7f0df50f06e20ebdbc6695d1ca589d41f49da076425778073389
   trustTier: certified
 - name: mcp-gateway-ee
-  version: 0.1.0-main.c7ab800
+  version: 0.1.0-main.d8f4ca3
   edition: ee
-  digest: sha256:3d314b8e9ab714a1752811f993a4e5449eb20977a23fa1922c6780cf759beec0
+  digest: sha256:8a2bd5ad6ddaf48a02feada12764336e60b50f62ee5adcd9366605145cfa430e
   trustTier: platform
   listed: false
 - name: notary-ee
-  version: 0.1.0-main.c7ab800
+  version: 0.1.0-main.d8f4ca3
   edition: ee
-  digest: sha256:8ebfcbe4349fc50533f73db339e4cfc5a2e133e886b0e40a999028265cf1da06
+  digest: sha256:722d0b8983846448fe8e1fee1ca1a0cd480bfc56e616f635143fb87639870b6d
   trustTier: platform
   listed: false
 - name: notify-me
   version: 0.1.0
   edition: pe
-  digest: sha256:e2d6f405b6e70004b327b3eba88f3630cedb975aa19b14baf13d7787710a0f20
+  digest: sha256:1a7f306d15fcc931d2c5c8c6fe211d8f8eafc742a91fa0c80340a3cc9d5aeacd
   trustTier: certified
 - name: notify-people
   version: 0.2.0
   edition: pe
-  digest: sha256:9b66d4258a9b17aaa98e5178c278d45258d44ccf3b51da9576dd38448fc335f1
+  digest: sha256:0be7f74035aad837482e4ef5113bcd391fdf84cdc73cc96eea5892858a487427
   trustTier: certified
 - name: odoo-agent-bridge-ee
-  version: 0.1.0-main.c7ab800
+  version: 0.1.0-main.d8f4ca3
   edition: ee
-  digest: sha256:582485a1a83ca818a936d0dd4c343c998c93a4feb36d12cf6ffa49dd107247ec
+  digest: sha256:7ec740b6ee24390eaf2ae66ad66494011071e0fa69d6d457622aea091f0618cd
   trustTier: certified
 - name: operations-console-ee
-  version: 0.1.0-main.c7ab800
+  version: 0.1.0-main.d8f4ca3
   edition: ee
-  digest: sha256:69b9f539ebab07386bba7f49f9d89be508680efd4f0854034508ce8533da9b94
+  digest: sha256:f1d8e920589f7f76aa0d5922cc773fd66520bc074811da4c34680b9763ee84b6
   trustTier: platform
   listed: false
 - name: operations-sync-ee
-  version: 0.1.0-main.c7ab800
+  version: 0.1.0-main.d8f4ca3
   edition: ee
-  digest: sha256:c9b82fccdd7f91fa73f9738f453dfcad8776dfa335c18d5d7c9b0865a7550b24
+  digest: sha256:06a1559d6cfc7a2bcaccd90e59d785e98ed9bd61d3fcd96e24b14d43f492a529
   trustTier: platform
   listed: false
 - name: plaud-agent-bridge-ee
@@ -116,15 +116,15 @@ entries:
 - name: test-echo
   version: 0.1.0
   edition: pe
-  digest: sha256:01eda964b757e99de1c39771226c041f90e62b5394764ef074ad2ccaa7789bdf
+  digest: sha256:aab2ef4036d59391deff510f124b78b69a6330f22eae676827b773c19143efde
   trustTier: certified
 - name: voles-agent-bridge-ee
-  version: 0.1.0-main.c7ab800
+  version: 0.1.0-main.d8f4ca3
   edition: ee
-  digest: sha256:2d9576a8e9c15cd02f65d980c444a40b43c842a3206c1ee2fb33c50e58b62828
+  digest: sha256:b73ce0063f5cc0c0ef9bb6d1018c9b1d52002ae6f5a1e28cb82c97c59f19f94f
   trustTier: certified
 - name: voles-ee
-  version: 0.1.0-develop.6ad768a
+  version: 0.1.0-develop.b5362d5
   edition: ee
-  digest: sha256:0ea5dac326eee6c55dc8ca8f162c202c943a024eb94210c6a363d9ee29be81ca
+  digest: sha256:c64bdb6db3003e053bfc8fd14e65f9883f1d22dc24939e5440705169e32b5210
   trustTier: certified

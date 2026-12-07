@@ -28,12 +28,12 @@ spec:
   trustTier: certified
   # The chart version Voles' CI published, pinned: provider-helm never
   # upgrades a release whose chart version string did not change.
-  version: "0.1.0-develop.6ad768a"
+  version: "0.1.0-develop.b5362d5"
   package:
     chart:
       repository: "oci://registry.aluvian.io/aluvian-hq/charts"
       name: voles
-      version: "0.1.0-develop.6ad768a"
+      version: "0.1.0-develop.b5362d5"
     valueMapping:
       # The cluster's model gateway and Voles' own key there: the editor
       # offers the models the tenant may use, and the runner asks them.
@@ -111,6 +111,10 @@ spec:
       # app, whose address the chart takes from the editor's host.
       store:
         url: https://store-service.aluvian.io
+      # Aluvian's Gym, whose public keys a verdict it signed is checked
+      # with before a run of the graph it judged (voles docs/verdicts.md).
+      gym:
+        url: https://gym-service.aluvian.io
       # The Secret the platform writes for the partner call below: with it
       # Voles asks the store for a person, to publish their graphs and
       # runsets and to take listed ones.
@@ -130,7 +134,7 @@ spec:
         kind: group
         name: admin
       syncJob:
-        image: registry.aluvian.io/aluvian-hq/voles-api:6ad768a
+        image: registry.aluvian.io/aluvian-hq/voles-api:b5362d5
         serviceAccountName: voles
         envFrom:
           - voles-app-admins
@@ -168,6 +172,11 @@ spec:
           reason: >-
             Publishes a person's graphs and runsets to the Aluvian store and
             fetches the ones they take from it, as that person.
+        - name: gym
+          hosts: [gym-service.aluvian.io]
+          reason: >-
+            Reads the public keys of Aluvian's Gym, to check the verdict it
+            signed on a graph before that graph runs. Nothing is sent.
         - name: usage-reports
           reason: >-
             Sends what was run, signed, to Aluvian's commerce service, which
