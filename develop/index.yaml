@@ -124,7 +124,7 @@ entries:
   digest: sha256:ac7bb41ae7f7104299b5d921889912d2c6db067ad2a9648a065f36f9fa939b35
   trustTier: certified
 - name: voles-ee
-  version: 0.1.0-develop.7be640a
+  version: 0.1.0-develop.cec8087
   edition: ee
-  digest: sha256:6fade894a38e07ada037e8b6cc19053ac55cfc72fc25f686ec5682f1286172f9
+  digest: sha256:b6f2d6a797fb419e8cf27fbf27784708c1610e82f03ccc0e7ab3e08d31fae685
   trustTier: certified
