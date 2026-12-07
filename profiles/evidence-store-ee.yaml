@@ -27,7 +27,7 @@ spec:
   # (logDestination), asks who may audit and configure the cluster
   # (rights.audit), and its read API is handed the edge's token.
   trustTier: platform
-  version: "0.1.0-main.d8f4ca3"
+  version: "0.1.0-main.fcd4602"
   # In the platform tenant, from the moment that tenant holds this app's
   # credential. It stays when the credential goes: the archive and the key
   # that signs it are not to be taken away by a credential lapsing.
@@ -38,12 +38,12 @@ spec:
     chart:
       repository: "oci://registry.aluvian.io/aluvian-hq/charts"
       name: evidence
-      version: "0.1.0-main.d8f4ca3"
+      version: "0.1.0-main.fcd4602"
     # The one build the image may run at. Publishing replaces this digest
     # with that of the image built with this commit, here and in extraValues.
     images:
       - repository: registry.aluvian.io/aluvian-hq/gentian-evidence-api
-        digest: sha256:72282af942c6ab434bb5f10b8d2cbec6ff4db0e86f1d28f9ef881c4f5eef6dda
+        digest: sha256:fbe68731de75fc9f68dfde6bc3af22d19dac3fcf7d62d737579aa9c1b2b3a54d
     valueMapping:
       platform:
         # Who a reader is: the issuer and the audience of the zone's token,
@@ -67,7 +67,7 @@ spec:
       api:
         image:
           repository: registry.aluvian.io/aluvian-hq/gentian-evidence-api
-          digest: sha256:72282af942c6ab434bb5f10b8d2cbec6ff4db0e86f1d28f9ef881c4f5eef6dda
+          digest: sha256:fbe68731de75fc9f68dfde6bc3af22d19dac3fcf7d62d737579aa9c1b2b3a54d
       rightsCheck:
         secretName: rights-check-evidence-store-ee
       logDestination:
