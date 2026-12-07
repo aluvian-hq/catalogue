@@ -126,5 +126,5 @@ entries:
 - name: voles-ee
   version: 0.1.0-develop.b77138a
   edition: ee
-  digest: sha256:da21e902771a80c33297fb7c9a972d605f7fef9fdc7a6eb2eec52b03a80d2160
+  digest: sha256:883398d59947582214178115eab5c6e0dfec04d0c878a7462c4ea32210d15add
   trustTier: certified
