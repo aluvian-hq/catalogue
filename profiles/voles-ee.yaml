@@ -28,12 +28,12 @@ spec:
   trustTier: certified
   # The chart version Voles' CI published, pinned: provider-helm never
   # upgrades a release whose chart version string did not change.
-  version: "0.1.0-develop.cc9ff41"
+  version: "0.1.0-develop.a1fdc0d"
   package:
     chart:
       repository: "oci://registry.aluvian.io/aluvian-hq/charts"
       name: voles
-      version: "0.1.0-develop.cc9ff41"
+      version: "0.1.0-develop.a1fdc0d"
     valueMapping:
       # The cluster's model gateway and Voles' own key there: the editor
       # offers the models the tenant may use, and the runner asks them.
@@ -111,7 +111,7 @@ spec:
       # app, whose address the chart takes from the editor's host.
       store:
         url: https://store-service.aluvian.io
-      # Aluvian's Gym, whose public keys a verdict it signed is checked
+      # The Gentian Gym, whose public keys a verdict it signed is checked
       # with before a run of the graph it judged (voles docs/verdicts.md).
       gym:
         url: https://gym-service.aluvian.io
@@ -134,7 +134,7 @@ spec:
         kind: group
         name: admin
       syncJob:
-        image: registry.aluvian.io/aluvian-hq/voles-api:cc9ff41
+        image: registry.aluvian.io/aluvian-hq/voles-api:a1fdc0d
         serviceAccountName: voles
         envFrom:
           - voles-app-admins
@@ -172,17 +172,9 @@ spec:
           reason: >-
             Publishes a person's graphs and runsets to the Aluvian store and
             fetches the ones they take from it, as that person, at
-            store-service.aluvian.io. Reads the public keys of Aluvian's Gym at
+            store-service.aluvian.io. Reads the public keys of the Gentian Gym at
             gym-service.aluvian.io, to check the verdict it signed on a graph
             before that graph runs; nothing is sent there.
-        - name: repository
-          hostsAtApproval: true
-          reason: >-
-            Exchanges commits with the git repository the workspace named in
-            the credential "Voles repository", over https: fetches its branch
-            and pushes the versions written in Voles. The host is the
-            repository's, so the approver names it. Unanswered, Voles keeps
-            the graphs in its own repository, in its database.
         - name: usage-reports
           reason: >-
             Sends what was run, signed, to Aluvian's commerce service, which
@@ -287,9 +279,9 @@ spec:
           GitHub a fine-grained personal access token with read and write
           access to the repository's contents, with username x-access-token.
           The branch is main unless you name another. Until this is set,
-          Voles keeps the graphs in its own repository. Voles reaches the
-          repository's host once the workspace's perimeter approver has
-          approved it, as the host of the egress request "repository".
+          Voles keeps the graphs in its own repository. The repository's
+          host has to be one this workspace's network lets Voles reach;
+          the profile asks for none.
         fields:
           - key: url
             format: url
