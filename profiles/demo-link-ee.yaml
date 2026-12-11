@@ -35,12 +35,12 @@ spec:
   # service call the rest.
   launch: tile
   trustTier: certified
-  version: "0.1.0-main.a057782"
+  version: "0.1.0-main.6188fb0"
   package:
     chart:
       repository: "oci://ghcr.io/aluvian-hq/charts"
       name: demo-link
-      version: "0.1.0-main.a057782"
+      version: "0.1.0-main.6188fb0"
     valueMapping:
       database:
         hostKey: database.host
