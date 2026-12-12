@@ -46,7 +46,7 @@ entries:
 - name: granola-agent-bridge-ee
   version: 0.1.0
   edition: ee
-  digest: sha256:1e7b8e8c1cef2b39803a1471e311b367d86c9bb481a4cf9c5ed5fb8f6efabd23
+  digest: sha256:dca3df9ced60c42b8587284a679a83ec3e16178329335765c2ed83f594b86b59
   trustTier: certified
 - name: gym-agent-bridge-ee
   version: 0.1.0-main.b4f98c8
@@ -116,7 +116,7 @@ entries:
 - name: plaud-agent-bridge-ee
   version: 0.1.1
   edition: ee
-  digest: sha256:727396463f3ad1f7ebfbd1c99a158926622e306048fd0cd5ea048d23752cf5da
+  digest: sha256:353a577414c6a74f9c9fc665c33e11e40920f2411c4464519526dff30edc00a1
   trustTier: certified
 - name: rehearsal
   version: 0.1.7
