@@ -119,9 +119,9 @@ entries:
   digest: sha256:353a577414c6a74f9c9fc665c33e11e40920f2411c4464519526dff30edc00a1
   trustTier: certified
 - name: rehearsal
-  version: 0.1.8
+  version: 0.1.9
   edition: pe
-  digest: sha256:ae257eaf5276c817f416244fb3faad06ada32ca18f9f939a86db1144d0ece46e
+  digest: sha256:86fce709832ecbd19f58782a7087bf8cf53cbbbefbb474e94d295dbf62fefadf
   trustTier: certified
 - name: test-echo
   version: 0.1.0
