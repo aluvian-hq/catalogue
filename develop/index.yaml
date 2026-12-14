@@ -159,9 +159,9 @@ entries:
   digest: sha256:e4b3689c0875c886748b52c6bac1428d5915bcbdcde84dbfb775882eef3cc1ca
   trustTier: certified
 - name: voles-ee
-  version: 0.1.0-develop.c07d262
+  version: 0.1.0-develop.d206461
   edition: ee
-  digest: sha256:0e0d7fe511e7f48ea510febe65bd1601ecd7986bd558809ce476607bc205e039
+  digest: sha256:587da7c279c4502f5b874b02baf04472b29543be270b792c63fd5208f8d9637f
   trustTier: certified
 - name: wordcraft-agent-bridge-ee
   version: 0.1.0-main.4db5f43
