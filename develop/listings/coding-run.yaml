@@ -1,0 +1,17 @@
+# What the store says about the action. Free of charge.
+displayName: "Coding run"
+edition: pe
+family: coding-run
+author: Aluvian AG
+summary: >-
+  A coding agent works on a task in the workspace's repository and answers
+  what it changed as a patch.
+description: >-
+  Lets a coding agent work on a task in the workspace's repository. One run
+  takes a copy of the repository, reads, edits and runs the code until the
+  task is done or its limit is reached, and answers what it changed as a
+  patch, with what it said and a log of what it did. It pushes nothing: a
+  person or a later step decides what becomes of the patch. It asks the
+  workspace's model through the chaperone and holds no key.
+categories: [development]
+keywords: [action, coding, agent, repository, patch]
