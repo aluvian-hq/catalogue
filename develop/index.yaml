@@ -34,7 +34,7 @@ entries:
 - name: coding-run
   version: 0.1.0
   edition: pe
-  digest: sha256:8292fd407e8d29f5563b50dafa926851fdb109e5b429c68f0948ae6b1a755e21
+  digest: sha256:a8650e0c867d6479fd9e129f4447e0503ed934a1b1279979485bed15c6eb4da3
   trustTier: certified
 - name: deckcraft-agent-bridge-ee
   version: 0.1.0-main.048c5b6
