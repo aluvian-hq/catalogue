@@ -1,14 +1,16 @@
 # coding-run: an action that lets a coding agent work on a task in the
 # workspace's repository and answers what it changed as a patch
 # (aluvian-hq/voles, docs/coding-run.md). One run clones the repository,
-# lets Mistral Vibe work on the task once, and ends. It pushes nothing: the
-# patch is its answer, and a person or a later step decides what becomes of
-# it.
+# lets Mistral Vibe work on the task once, and ends. It moves no branch:
+# what it changed it pushes through the chaperone, and Voles keeps that as a
+# commit on a draft branch, in the name of the person the run is for. A
+# person decides what becomes of the draft.
 #
 # Its run holds no key. It asks a model through the chaperone that started
-# it, which names the model and the person, and fetches the repository
-# through the chaperone too, read-only, with the token Voles made for this
-# run (chaperone-ee, models.actions and repository.actions). Besides the
+# it, which names the model and the person. It fetches the repository
+# through the chaperone too, and pushes to its step's draft, with the token
+# Voles made for this run (chaperone-ee, models.actions, repository.actions
+# and repository.draftActions). Besides the
 # chaperone it reaches the package registries below. The action can be
 # used once the workspace's approver has granted them.
 #
@@ -25,7 +27,7 @@ metadata:
   annotations:
     # Where the build's source is: the repository at the commit the digest
     # below was built from.
-    gentianos.io/source: https://github.com/aluvian-hq/voles/tree/ff5a6e1a0be5d096c41763517892b42feeff945a
+    gentianos.io/source: https://github.com/aluvian-hq/voles/tree/717b72944ed4410ede3b96c67a5bbd6c6eda01b3
 spec:
   classes: [action]
   # Nobody opens it: a graph's step runs it.
@@ -35,7 +37,7 @@ spec:
   package:
     images:
       - repository: registry.aluvian.io/aluvian-hq/voles-coding
-        digest: sha256:73a8d8e52f2e73dde446c472fe7b607a136ff24cec401b552514c9fe835388bf
+        digest: sha256:02212cc6be1eab6858d72464964d6ab27a3b86d3db48d150dd5c97da80fb6a2a
   action:
     # Reads the inputs on standard input, writes the outputs to standard
     # output.
@@ -55,6 +57,15 @@ spec:
         # the step wants less than the most.
         maxTurns: {type: integer, minimum: 1, maximum: 80}
         seconds: {type: integer, minimum: 1, maximum: 3000}
+        # The model the agent asks, one of the workspace's: the step's to
+        # choose. Voles hands it to the chaperone as the step's model, and
+        # the chaperone names it on every request of the run. Without one
+        # the run asks the model Voles' install names for actions.
+        model: {type: string, format: model}
+        # The draft the changes are kept on, by name: a step that names
+        # one that exists goes on from it. Without one the step gets a
+        # draft of its own.
+        draft: {type: string, format: draft}
     outputs:
       type: object
       properties:
@@ -65,6 +76,14 @@ spec:
         patch: {type: string}
         files: {type: array, items: {type: string}}
         base: {type: string}
+        # The draft the changes were kept on and the commit it is at,
+        # which Voles writes: the run pushes what it changed through the
+        # chaperone, and Voles makes the draft's commit.
+        draft: {type: string, format: draft}
+        commit: {type: string, format: commit}
+        # What did not go as it should, in words: a push that was not
+        # taken, a patch too long to answer.
+        problems: {type: array, items: {type: string}}
         # How the agent ended, and why where it was stopped at a limit.
         outcome: {type: string}
         stopReason: {type: string}
