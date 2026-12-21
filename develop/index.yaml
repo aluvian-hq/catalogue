@@ -166,7 +166,7 @@ entries:
 - name: voles-ee
   version: 0.1.0-develop.a409bff
   edition: ee
-  digest: sha256:b8e188d0cc31fec8b2d0da076e76967f8073da0e00d9bde504a39d03dda8e046
+  digest: sha256:89aefabe5cf49e3ff2f6d3c3deb6cd97992e8754c6b94047202be929cf286abc
   trustTier: certified
 - name: wordcraft-agent-bridge-ee
   version: 0.1.0-main.96f11c1
