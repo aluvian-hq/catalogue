@@ -34,7 +34,7 @@ entries:
 - name: coding-run
   version: 0.1.0
   edition: pe
-  digest: sha256:72cc9d9c26fc69c371f19ebb0a0894551e978aae550069c7f9bafd320ad0bb6f
+  digest: sha256:1f2173f22af8f5aa63d2654c029e30f11407abc1bd271e476d58d02be4eaf265
   trustTier: certified
 - name: deckcraft-agent-bridge-ee
   version: 0.1.0-main.88784977071a
@@ -164,9 +164,9 @@ entries:
   digest: sha256:e810d0fc3550d73a3b1f279e7f649fe346dfbc29731b465070113b8b94b38d92
   trustTier: certified
 - name: voles-ee
-  version: 0.1.0-develop.2e71817
+  version: 0.1.0-develop.5af6cc4
   edition: ee
-  digest: sha256:6dc5d9e08e98a1a0f4b532c3800139d54e68ac83fd104aafc33a74d2782c1f00
+  digest: sha256:656cf2c18b0d496fb02219920a75ddce2dfc2dbb90611a526107cd92e26105f3
   trustTier: certified
 - name: wordcraft-agent-bridge-ee
   version: 0.1.0-main.88784977071a
