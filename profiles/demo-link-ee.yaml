@@ -10,11 +10,6 @@
 # and makes a lead of each (aluvian.intake). It never calls the commerce
 # service and holds nothing that reaches it.
 #
-# On the demo desktop it is the Keep my account tile: a visitor's confirmed
-# address, from the session, handed in as keep-account; the commerce service
-# has the customers account made and writes back the link that sets its
-# password (gentian-os #1403), and the page sends the browser on.
-#
 # Not offered in the store: installed in the demo workspace by its
 # administrator. The chart and image are public packages of
 # ghcr.io/aluvian-hq: the store keeps no entry for an app it does not offer,
@@ -31,16 +26,15 @@ metadata:
     gentianos.io/store-listed: "false"
 spec:
   classes: [app]
-  # The demo desktop's Keep my account tile; the platform and the commerce
-  # service call the rest.
-  launch: tile
+  # No person opens it: the platform and the commerce service call it.
+  launch: none
   trustTier: certified
-  version: "0.1.0-main.425b5ab"
+  version: "0.1.0-main.a684adf"
   package:
     chart:
       repository: "oci://ghcr.io/aluvian-hq/charts"
       name: demo-link
-      version: "0.1.0-main.425b5ab"
+      version: "0.1.0-main.a684adf"
     valueMapping:
       database:
         hostKey: database.host
@@ -90,21 +84,3 @@ spec:
       subDomain: demo-intake
       paths: [/intake]
       backend: { service: demo-link, port: 8000 }
-    # Keep my account, for the demo's signed-in visitors: the edge's
-    # session, which hands the app who the person is and their confirmed
-    # address (x-gentian-subject, x-gentian-email). Only /keep is routed.
-    - name: keep
-      surface: gateway
-      authMode: oidc
-      subDomain: keep
-      paths: [/keep]
-      backend: { service: demo-link, port: 8000 }
-      tile:
-        displayName: Keep my account
-        displayNames:
-          de_DE: Konto behalten
-          en_US: Keep my account
-        description: Keep an Aluvian account after the demo.
-        logo: data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAIAAAACACAIAAABMXPacAAABcElEQVR42u3cwQ3CQAxFQfdJCamHekMNCBR/rwe9M1E8yiW72bpebzVWRgAAgAAAEAAAAgBAAAAIAAABACAAAAQAgAAAEAAAAgBAAAAIAAABACAAAAQAwEPd3/wA9Mx9nESdOvcpErVk+rEGtWT0sQy1bfppBrVt9GkMtXb6IQa1efoJBrV8+u0GZfq9BgC2Atx5v0UA/53aaIN5AL1/fgLAM9OZYlAjpj/lcmcCjLviUQBzL5oI0DiIWINcgCVLygDWACTcf6ABgObXG4kAJ72DAgAAAAAAAOYAHLYW5AnwBAAAAAAAAADeBQHY/TbUegAAANaE7YqwLcW+IDvjNgPYG2p3tO3pvg/whUzI9H0j1jx9ALsBfCfsS/nm6TsrwlkRTkvJOTnncl7QEoOo+3VmHICnDDJv07mhAIYv6i4CODIAAAAIAAABACAAAAQAgAAAEAAAAgBAAAAIAAABACAAAAQAgAAAEAAAAgBAP/YBAbKDWqgmEKMAAAAASUVORK5CYII=
-        path: /keep
-        relation: can_launch

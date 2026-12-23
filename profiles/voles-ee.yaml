@@ -28,12 +28,12 @@ spec:
   trustTier: certified
   # The chart version Voles' CI published, pinned: provider-helm never
   # upgrades a release whose chart version string did not change.
-  version: "0.1.0-develop.ea8e913"
+  version: "0.1.0-develop.3cdb58c"
   package:
     chart:
       repository: "oci://registry.aluvian.io/aluvian-hq/charts"
       name: voles
-      version: "0.1.0-develop.ea8e913"
+      version: "0.1.0-develop.3cdb58c"
     valueMapping:
       # The cluster's model gateway and Voles' own key there: the editor
       # offers the models the tenant may use, and the runner asks them.
@@ -77,6 +77,12 @@ spec:
         # with the run's pass.
         tool-calls:
           endpointKey: chaperone.url
+        # Where Voles reads the graph an app of the workspace collected of
+        # its code, and the credential it reads it with. Both are empty where
+        # no app offers one, and the Architecture page then shows drafts alone.
+        code-graph:
+          endpointKey: codeGraph.url
+          passwordKey: codeGraph.key
     extraValues:
       # The Services the entries below route to: voles-api, -web, -share.
       fullnameOverride: voles
@@ -138,7 +144,7 @@ spec:
         kind: group
         name: admin
       syncJob:
-        image: registry.aluvian.io/aluvian-hq/voles-api:ea8e913
+        image: registry.aluvian.io/aluvian-hq/voles-api:3cdb58c
         serviceAccountName: voles
         envFrom:
           - voles-app-admins
@@ -178,7 +184,9 @@ spec:
             fetches the ones they take from it, as that person, at
             store-service.aluvian.io. Reads the public keys of the Gentian Gym at
             gym-service.aluvian.io, to check the verdict it signed on a graph
-            before that graph runs; nothing is sent there.
+            before that graph runs. Sends it the code of the workspace's
+            repository when a person asks for a review of its architecture;
+            the Gym keeps none of it.
         - name: usage-reports
           reason: >-
             Sends what was run, signed, to Aluvian's commerce service, which
@@ -209,6 +217,11 @@ spec:
     - contract: tool-calls
       provider: chaperone-ee
       capabilities: [actions]
+    # The graph of all the code an app of the workspace collected, shown on
+    # the Architecture page. No provider is named: it is whichever app of
+    # the workspace offers the contract, and none has to.
+    - contract: code-graph
+      capabilities: [read]
   # A graph that takes calls, for a service of the same tenant: the API's
   # port, reached in the tenant's namespace once the tenant's administrator
   # grants that service the contract. The address alone: every call is
