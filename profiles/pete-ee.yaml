@@ -3,9 +3,12 @@
 #
 # The desktop draws him above its windows, as the workspace's companion. Any
 # workspace can have him; he speaks about Files, Docs and CRM and leaves out
-# the app a workspace lacks. He is a page of static files: no database, no
-# credential, no call to the platform, and he is told nothing about the
-# person he talks to.
+# the app a workspace lacks. No database, no call to the platform, and he is
+# told nothing about the person he talks to.
+#
+# He comes with a voice. A workspace that sets an ElevenLabs key and a voice
+# gives him another one: his server has the fixed lines of his story spoken
+# once per start and hands out the recordings. The key stays with the server.
 apiVersion: gentianos.io/v1alpha1
 kind: ComponentProfile
 metadata:
@@ -27,19 +30,49 @@ spec:
   launch: tile
   # Only a platform app may stand above the other apps' windows.
   trustTier: platform
-  version: "0.1.0-main.b2169eb"
+  version: "0.1.0-main.dac1ca0"
   package:
     chart:
       repository: "oci://ghcr.io/aluvian-hq/charts"
       name: pete
-      version: "0.1.0-main.b2169eb"
+      version: "0.1.0-main.dac1ca0"
     extraValues:
       # The Service the exposure below routes to.
       fullnameOverride: pete
       image:
         repository: ghcr.io/aluvian-hq/pete
+  secrets:
+    supplied:
+      # Asked for in the workspace's Admin Console under Credentials.
+      - name: elevenlabs
+        displayName: ElevenLabs voice
+        optional: true
+        description: >-
+          Gives Pete a voice from ElevenLabs in place of the one he comes
+          with. The key: under Developers, API Keys in ElevenLabs, limited to
+          text to speech and with a credit limit; Pete uses about 1,000
+          characters each time he starts. The voice: its ID, which
+          ElevenLabs shows in the menu of a voice saved to My Voices. A
+          library voice needs a paid plan.
+        fields:
+          - key: key
+            format: token
+            valuePath: elevenlabs.key
+          - key: voice
+            format: string
+            public: true
+            valuePath: elevenlabs.voice
+            example: JBFqnCBsd6RMkjVDRZzb
   requires:
     platform: ">=0.5"
+    privileges:
+      egress:
+        - name: elevenlabs
+          hosts: [api.elevenlabs.io]
+          reason: >-
+            Has the fixed lines of Pete's own story spoken by ElevenLabs, once
+            each time he starts, and only while the workspace has set an
+            ElevenLabs key. Nothing about a visitor is sent.
   expose:
     - name: web
       surface: gateway
