@@ -29,12 +29,12 @@ spec:
   # No person opens it: the platform and the commerce service call it.
   launch: none
   trustTier: certified
-  version: "0.1.0-main.dac1ca0"
+  version: "0.1.0-main.d0ecc23"
   package:
     chart:
       repository: "oci://ghcr.io/aluvian-hq/charts"
       name: demo-link
-      version: "0.1.0-main.dac1ca0"
+      version: "0.1.0-main.d0ecc23"
     valueMapping:
       database:
         hostKey: database.host

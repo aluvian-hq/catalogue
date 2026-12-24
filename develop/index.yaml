@@ -2,33 +2,33 @@
 # The technical half of this catalog. Presentation is the App Store's.
 entries:
 - name: alert-router-ee
-  version: 0.1.0-main.dac1ca0
+  version: 0.1.0-main.d0ecc23
   edition: ee
-  digest: sha256:1929df7ad3db852e685fc31c1bf312ed69a27ae142bb4fac0b5a4aebf6ff2c4c
+  digest: sha256:78ecaf3b5673057c64142f4d6a310e33087107e0367a0ae804adf6c0a990e969
   trustTier: platform
   listed: false
 - name: aluvian-center-pe
-  version: 0.1.0-main.dac1ca0
+  version: 0.1.0-main.d0ecc23
   edition: pe
-  digest: sha256:8a55d688ccd2f83e3afae8d4763967f0d17c17a9fdf4ee6f99e7560914ac9568
+  digest: sha256:ae0a1fefdd32c799e914800fd62b909ec3bc7f4332c4e4c53ef2693bf29e3ce1
   trustTier: platform
   listed: false
 - name: app-store-pe
-  version: 0.1.0-main.dac1ca0
+  version: 0.1.0-main.d0ecc23
   edition: pe
-  digest: sha256:0557c2e349493b53d3f79799a26288b4a4f6ea4cb8ce79a585ef36441f996967
+  digest: sha256:6395df9e2223de3723fead9d4a325971cc58449fe8319e93fbf8dbdb38e9d34f
   trustTier: platform
   listed: false
 - name: backup-scheduler-ee
-  version: 0.1.0-main.dac1ca0
+  version: 0.1.0-main.d0ecc23
   edition: ee
-  digest: sha256:5ba2f00a195701d1e4d4f19df96a15751fc959e793e617cb92b91d0ede1780c9
+  digest: sha256:3504fd5b644961916fc134b58049f4f9b5d1ddda4364c666e130e4ef1e2c7f9f
   trustTier: platform
   listed: false
 - name: chaperone-ee
-  version: 0.1.0-main.dac1ca0
+  version: 0.1.0-main.d0ecc23
   edition: ee
-  digest: sha256:05b579ac6f4a429e0da6cf1ac4861bc34100f64f7238114e9ed6224e68b5b013
+  digest: sha256:abe8b9f7fa173c33e4361670034dc778a3537b272ecf45977a3d8be188c50817
   trustTier: platform
   listed: false
 - name: coding-run
@@ -37,26 +37,26 @@ entries:
   digest: sha256:67adf3825607dbfe36c8c543c06dc9fbf7a4196ce091db6f9401c4dc90f2c256
   trustTier: certified
 - name: deckcraft-agent-bridge-ee
-  version: 0.1.0-main.dac1ca0
+  version: 0.1.0-main.d0ecc23
   edition: ee
-  digest: sha256:220b590ff750fab168f05b50ca0d9f97870a24e6ff0e5cb5d1d93a69c066494e
+  digest: sha256:20d42164abc0fa1fc6809c0382fd7cc726c15338d419886599a5359754082928
   trustTier: certified
 - name: demo-link-ee
-  version: 0.1.0-main.dac1ca0
+  version: 0.1.0-main.d0ecc23
   edition: ee
-  digest: sha256:a0bcae1de75afa45a4330bb5a57ee0ae1c38b09bfbe60d20537ad2155af78b40
+  digest: sha256:93b7254589f6918d730c497f0d23e0dd7c2bf5caaa3fbf39e88ea4443f9ef374
   trustTier: certified
   listed: false
 - name: evidence-store-ee
-  version: 0.1.0-main.dac1ca0
+  version: 0.1.0-main.d0ecc23
   edition: ee
-  digest: sha256:21a3d893b288a0526d83c16fdfe0adbaab6857ac14df5dec51f043b4a816a149
+  digest: sha256:c0c9e7902e9b4893baaea277e5d1ca47e93f3ebae07271897470920ff4affa9a
   trustTier: platform
   listed: false
 - name: figcraft-agent-bridge-ee
-  version: 0.1.0-main.dac1ca0
+  version: 0.1.0-main.d0ecc23
   edition: ee
-  digest: sha256:8fb84d5201b578c4e49e9bd923fa3a047775e37787fccc0469f87f772930e2cd
+  digest: sha256:38656747d3659640a456bf01de7489cd2624d5b23ceb4eccc95443de5c4727a2
   trustTier: certified
 - name: granola-agent-bridge-ee
   version: 0.1.0
@@ -64,84 +64,89 @@ entries:
   digest: sha256:dca3df9ced60c42b8587284a679a83ec3e16178329335765c2ed83f594b86b59
   trustTier: certified
 - name: gridcraft-agent-bridge-ee
-  version: 0.1.0-main.dac1ca0
+  version: 0.1.0-main.d0ecc23
   edition: ee
-  digest: sha256:324ec9f1bd2b46f1d247eb1ec6606a9134797ced62b51ab02927f1d647f6ebe9
+  digest: sha256:42f7e52a476ec34cb6cee3a0649946050497bb990b314159c863ff6ed46ba8cf
   trustTier: certified
 - name: gym-agent-bridge-ee
-  version: 0.1.0-main.dac1ca0
+  version: 0.1.0-main.d0ecc23
   edition: ee
-  digest: sha256:4bcd99e70b4cc87a4d0737ffbe02c8c0b2144f33f9da9f8043250a08b4ffafff
+  digest: sha256:8960923e7291735da2a2bfffcf7499a2ae42137e2129613ed9551463c1cb0129
   trustTier: certified
 - name: locksmith-ee
-  version: 0.1.0-main.dac1ca0
+  version: 0.1.0-main.d0ecc23
   edition: ee
-  digest: sha256:e5900f3dfc696ade3f20767eafeb485fd56db063a605929a9531bebd05891113
+  digest: sha256:5d422eb62bf7d4ecb5132b4f09b31757d7eb6da5bde77248f065a6095ea3c2d2
   trustTier: platform
   listed: false
 - name: mail-agent-bridge-ee
-  version: 0.1.0-main.dac1ca0
+  version: 0.1.0-main.d0ecc23
   edition: ee
-  digest: sha256:4a9a9c456382a1bfcdc657d46e28c2fceb3a064d0d7d01ac87a401e477695d08
+  digest: sha256:c82fd3b0bde30031385a22cd107daf6c4bad8ee472aee7c9696c19be9c3be156
   trustTier: certified
 - name: mcp-gateway-ee
-  version: 0.1.0-main.dac1ca0
+  version: 0.1.0-main.d0ecc23
   edition: ee
-  digest: sha256:269695f916a59cd11b61333826e664ffcf7f565f32a10fdd2d2d2b9bfa5c5c83
+  digest: sha256:ad957013c33f9bcd1d96bb13b53c66b12691d34cad5cd8ecbe26e58bfb7851a5
   trustTier: platform
   listed: false
 - name: nextcloud-agent-bridge-ee
-  version: 0.1.0-main.dac1ca0
+  version: 0.1.0-main.d0ecc23
   edition: ee
-  digest: sha256:7692a545d3139269411dbdafd7136eff7db947589502593a46a385c518e0f8a3
+  digest: sha256:23f5a53aef219cac67ea0e4f2bd79b1151f2aac9a07e23246e55d6071c18385d
   trustTier: certified
 - name: notary-ee
-  version: 0.1.0-main.dac1ca0
+  version: 0.1.0-main.d0ecc23
   edition: ee
-  digest: sha256:1a58435a0a71e77b5cfb2c602c2cb434fabde23cdefb92cadf4fbaf24893f78f
+  digest: sha256:bd5358e6b701b89228b8e2b1769083e4d3835b0e53a6224a75121abe5e4d711b
   trustTier: platform
   listed: false
 - name: notify-me
   version: 0.1.0
   edition: pe
-  digest: sha256:1116d7c6cbce263b4a2b62d4e44933efc9ee648d4a8db1fb86c83ae9237c7cc8
+  digest: sha256:1267ddbafaa7a988c0755171f6e06bba2cce9ef3f3f15a751eb83c6fe231d3e3
   trustTier: certified
 - name: notify-people
   version: 0.2.0
   edition: pe
-  digest: sha256:64397e483564fa8f79411111eb7bfbc51190b17ccbd006c66539f3a27c7157d3
+  digest: sha256:b4a9b21b30b9648fb753d210e4a1517d52980c921d332cef14c226b7f2d494e5
   trustTier: certified
 - name: odoo-agent-bridge-ee
-  version: 0.1.0-main.dac1ca0
+  version: 0.1.0-main.d0ecc23
   edition: ee
-  digest: sha256:6d745f4482f7d5cf1ee710caece597e1cb5c3c8db86d5f0973775a1dcf67a288
+  digest: sha256:9ddad5dfa558cb9fb462e81671737a8583c8f8eafa1c297d55da8d5553b9dfb8
   trustTier: certified
 - name: operations-console-ee
-  version: 0.1.0-main.dac1ca0
+  version: 0.1.0-main.d0ecc23
   edition: ee
-  digest: sha256:3b192ed86a9f9a53f2cbf0a8dec40534cf98105423b995925504e14f4684665f
+  digest: sha256:7480af8ac72dcd0cf827a8ad729fbb80d3001c667dc96f72a9493ad66ad581fd
   trustTier: platform
   listed: false
 - name: operations-sync-ee
-  version: 0.1.0-main.dac1ca0
+  version: 0.1.0-main.d0ecc23
   edition: ee
-  digest: sha256:1046bacb514f671126cfd4f45cf84e4af724346a9d8dfd7bfa59bce26b831676
+  digest: sha256:73ade17cbbf327bc2a9523913249294a20eeb9c010c509f7f057c15199405d1e
   trustTier: platform
   listed: false
 - name: paperless-ngx-agent-bridge-ee
-  version: 0.1.0-main.dac1ca0
+  version: 0.1.0-main.d0ecc23
   edition: ee
-  digest: sha256:2f15a1d74c1e5f0b1d23161dcae9febde8a2a0a02aad8aa2e9dac59828492d0e
+  digest: sha256:d6a1229d12f1ff1f954c4bfcfa01bf22f81b7263c7609c912b6a0fb32279c5a0
   trustTier: certified
 - name: pdfcraft-agent-bridge-ee
-  version: 0.1.0-main.dac1ca0
+  version: 0.1.0-main.d0ecc23
   edition: ee
-  digest: sha256:cb7842df7637afd1d8b5a662c33d7e0c608f7893fd01d12070fd31df67c31ffc
+  digest: sha256:17bc206a60e808baeeb835aaa04cdd31593fc2a1edee4ff57168fbe5cec3d74b
+  trustTier: certified
+- name: pete-agent-bridge-ee
+  version: 0.1.0-main.d0ecc23
+  edition: ee
+  digest: sha256:fdf9487a8b84080c2f687bf024ebba33755e184a7905b8eb4d232be018e505b7
   trustTier: certified
 - name: pete-ee
-  version: 0.1.0-main.dac1ca0
+  version: 0.1.0-main.d0ecc23
   edition: ee
-  digest: sha256:5322648375b30c523a821684b8257dd6bc59a1d6ce026b7a05bf9a21113a5e6c
+  digest: sha256:9a0a719286da2c94f4ddd5f24afc95ec69d9d50f8a72339f717811550a8d415d
   trustTier: platform
   listed: false
 - name: plaud-agent-bridge-ee
@@ -157,17 +162,17 @@ entries:
 - name: test-echo
   version: 0.1.0
   edition: pe
-  digest: sha256:bee2f7ac943133d51c5db73555ec65728cc570b82bf40a64d513e784f5e4186a
+  digest: sha256:8d2c9ff1a8ae3a582761245832f72f8be0f635a97f36021cd56cac938c91a15e
   trustTier: certified
 - name: vectorcraft-agent-bridge-ee
-  version: 0.1.0-main.dac1ca0
+  version: 0.1.0-main.d0ecc23
   edition: ee
-  digest: sha256:62dcfe693061da2ace1ab32f8b3ea5e8ebb5e35158ae3fedb8dbaa5796ea2baf
+  digest: sha256:a974442d002b610aa5158abe745b4995a69cb1f2748427df01ee3bd6e138c0fa
   trustTier: certified
 - name: voles-agent-bridge-ee
-  version: 0.1.0-main.dac1ca0
+  version: 0.1.0-main.d0ecc23
   edition: ee
-  digest: sha256:243f0f7360754a16d5cc28a5c949757ab657e019a3de0ab02a0cf8f112deb605
+  digest: sha256:5b41cf88dc6f31836b58824dbf5bd1cb337585fbc7f887b7e1b9255b51b00a9a
   trustTier: certified
 - name: voles-ee
   version: 0.1.0-develop.a391319
@@ -175,7 +180,7 @@ entries:
   digest: sha256:da9161a0895b3c4d2ab6709a4406a4bbc50c78578af51c13fc21605acd3535d8
   trustTier: certified
 - name: wordcraft-agent-bridge-ee
-  version: 0.1.0-main.dac1ca0
+  version: 0.1.0-main.d0ecc23
   edition: ee
-  digest: sha256:b351d91360a07cee4c67bfd471de0e9f44a5255574188c69164ebd33f603bd1f
+  digest: sha256:71ef499798341855777d187bd92e21376d44d4fba588a1eeba8fa46ab3b1e24e
   trustTier: certified
