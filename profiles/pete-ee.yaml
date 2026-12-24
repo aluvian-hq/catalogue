@@ -6,9 +6,13 @@
 # the app a workspace lacks. No database, no call to the platform, and he is
 # told nothing about the person he talks to.
 #
+# What he says can be changed in the workspace, on his page /edit or through
+# his agent bridge (pete-agent-bridge-ee), by those who hold editor or admin on
+# him. His server checks that itself: a demo's visitors hold user on every app.
+#
 # He comes with a voice. A workspace that sets an ElevenLabs key and a voice
-# gives him another one: his server has the fixed lines of his story spoken
-# once per start and hands out the recordings. The key stays with the server.
+# gives him another one: his server has each line of his story spoken once and
+# keeps the recording. The key stays with the server.
 apiVersion: gentianos.io/v1alpha1
 kind: ComponentProfile
 metadata:
@@ -30,12 +34,29 @@ spec:
   launch: tile
   # Only a platform app may stand above the other apps' windows.
   trustTier: platform
-  version: "0.1.0-main.dac1ca0"
+  version: "0.1.0-main.d0ecc23"
+  roles:
+    declared:
+      - name: editor
+        title: Editor
+        description: >-
+          Changes what Pete says and shows.
+  # A demo workspace goes back to its saved state every night. The story stays
+  # as it was last edited: a capture leaves it out, and a restore lays what it
+  # holds over what is there. So a workspace moved to another cluster begins
+  # with the story he comes with.
+  backup:
+    volumes:
+      excludePaths: [story, voice]
   package:
     chart:
       repository: "oci://ghcr.io/aluvian-hq/charts"
       name: pete
-      version: "0.1.0-main.dac1ca0"
+      version: "0.1.0-main.d0ecc23"
+    valueMapping:
+      platform:
+        # The realm of the tokens the editing requests carry.
+        issuerKey: auth.issuer
     extraValues:
       # The Service the exposure below routes to.
       fullnameOverride: pete
@@ -50,8 +71,9 @@ spec:
         description: >-
           Gives Pete a voice from ElevenLabs in place of the one he comes
           with. The key: under Developers, API Keys in ElevenLabs, limited to
-          text to speech and with a credit limit; Pete uses about 1,000
-          characters each time he starts. The voice: its ID, which
+          text to speech and with a credit limit; the story he comes with is
+          about 1,000 characters, spoken once, and later each line that is
+          changed. The voice: its ID, which
           ElevenLabs shows in the menu of a voice saved to My Voices. A
           library voice needs a paid plan.
         fields:
@@ -70,10 +92,19 @@ spec:
         - name: elevenlabs
           hosts: [api.elevenlabs.io]
           reason: >-
-            Has the fixed lines of Pete's own story spoken by ElevenLabs, once
-            each time he starts, and only while the workspace has set an
-            ElevenLabs key. Nothing about a visitor is sent.
+            Has the lines of Pete's story spoken by ElevenLabs, each one once,
+            and only while the workspace has set an ElevenLabs key. Nothing
+            about a visitor is sent.
   expose:
+    # Reading and changing the story. exchangeToken: each request carries a
+    # token of the signed-in person for Pete alone, with their roles on him.
+    - name: api
+      surface: gateway
+      authMode: oidc
+      exchangeToken: true
+      subDomain: pete
+      paths: ["/api"]
+      backend: { service: pete, port: 8080 }
     - name: web
       surface: gateway
       authMode: oidc

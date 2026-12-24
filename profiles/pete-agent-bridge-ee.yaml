@@ -1,0 +1,73 @@
+# The Pete agent bridge: the story Pete tells (services/pete) as tools for
+# programs that act for a person -- their assistant through the MCP gateway:
+# read the story, change a line, replace it, and go back to an earlier
+# version. An MCP server at pete-agent-bridge:8765/mcp whose tools are a fixed
+# table (services/pete-agent-bridge/server.py) over Pete's API.
+#
+# It holds no credential of Pete. Each call carries the token the tenant's
+# chaperone obtained for the person and pete-ee, which goes on to Pete's API.
+# Pete lets in only who holds editor or admin on him: a demo's visitors hold
+# user on every app, see the tools and are refused. As an agent bridge it
+# reaches pete-ee and nothing else in the tenant.
+#
+# As every agent bridge it comes with Voles: only a tenant holding voles-ee may
+# acquire or pull it (services/store, STORE_AGENT_BRIDGES_REQUIRE). The chart
+# and image are private packages of ghcr.io/aluvian-hq, pulled through
+# registry.aluvian.io with the credential the store minted at acquisition. It
+# is listed, unlike Pete himself: the store lets nobody pull a bridge it does
+# not list.
+apiVersion: gentianos.io/v1alpha1
+kind: ComponentProfile
+metadata:
+  name: pete-agent-bridge-ee
+  labels:
+    gentianos.io/profile-name: pete-agent-bridge-ee
+    gentianos.io/profile-edition: ee
+spec:
+  classes: [bridge]
+  # Nobody opens it: agents call it.
+  launch: none
+  trustTier: certified
+  version: "0.1.0-main.d0ecc23"
+  requires:
+    platform: ">=0.5"
+  # Of use only while the tenant has a chaperone to call it: without one
+  # the director uninstalls the bridge.
+  needs:
+    - contract: tool-calls
+  bridge:
+    app:
+      profile: pete-ee
+    ways:
+      # The tenant's agents call its tools, as the person they act for.
+      - name: tools
+        caller: agents
+        callee: app
+        protocol: mcp
+        speaksAs: person
+        endpoint:
+          service: pete-agent-bridge
+          port: 8765
+          path: /mcp
+        # The chaperone takes a tool's class from here, not from the running
+        # server. Each change keeps the version before it.
+        tools:
+          - {name: get-story, version: 1, class: read}
+          - {name: change-line, version: 1, class: change}
+          - {name: replace-story, version: 1, class: change}
+          - {name: list-versions, version: 1, class: read}
+          - {name: restore-version, version: 1, class: change}
+  package:
+    chart:
+      repository: "oci://registry.aluvian.io/aluvian-hq/charts"
+      name: pete-agent-bridge
+      version: "0.1.0-main.d0ecc23"
+    extraValues:
+      # The Service callers reach the agent bridge at.
+      fullnameOverride: pete-agent-bridge
+      # The chart's own image, through the registry; its tag stays the
+      # chart's, which names the build it was packaged from.
+      image:
+        repository: registry.aluvian.io/aluvian-hq/pete-agent-bridge
+      # pete-ee's Service, in the same namespace.
+      peteApiUrl: http://pete:8080/api/v1
