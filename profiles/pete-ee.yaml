@@ -34,7 +34,7 @@ spec:
   launch: tile
   # Only a platform app may stand above the other apps' windows.
   trustTier: platform
-  version: "0.1.0-main.d0ecc23"
+  version: "0.1.0-main.ce98377"
   roles:
     declared:
       - name: editor
@@ -52,7 +52,7 @@ spec:
     chart:
       repository: "oci://ghcr.io/aluvian-hq/charts"
       name: pete
-      version: "0.1.0-main.d0ecc23"
+      version: "0.1.0-main.ce98377"
     valueMapping:
       platform:
         # The realm of the tokens the editing requests carry.
