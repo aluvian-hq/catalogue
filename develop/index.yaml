@@ -34,7 +34,7 @@ entries:
 - name: coding-run
   version: 0.1.0
   edition: pe
-  digest: sha256:7b8598803c092c0fc2bd9a5e13fa8c00157cd255b068cf0ca00c1b0334ad0d70
+  digest: sha256:e04978d7fb7201865116a5bc9971c5ff843c5dc436435970750855e4c107b285
   trustTier: certified
 - name: deckcraft-agent-bridge-ee
   version: 0.1.0-main.ce98377
@@ -57,6 +57,11 @@ entries:
   version: 0.1.0-main.ce98377
   edition: ee
   digest: sha256:b2cfd357eaa0fb73eb802a5128c1128b1c27b57e83cdbdd811f80070f0f55d87
+  trustTier: certified
+- name: github-agent-bridge-ee
+  version: 0.1.0
+  edition: ee
+  digest: sha256:93d0a4e8098f8e398f60b016fde02269ccc1d1c668ca0d68f48925fb239a2947
   trustTier: certified
 - name: granola-agent-bridge-ee
   version: 0.1.0
