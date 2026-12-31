@@ -4,10 +4,11 @@
 # outside the cluster, and each person signs in there on the connections
 # page. The tools below are the ones that may be called, as reviewed.
 #
-# GitHub registers no client by itself, so people sign in through a GitHub
-# App the workspace's administrator registers (docs/guides/github-app.md).
-# What a call may do is what the App was given, on the repositories it is
-# installed on, and never more than the person themselves may do there.
+# People sign in by device code through one GitHub App, Voles Git Connector,
+# that every workspace shares: its client ID below is public, and no secret
+# belongs to it (docs/guides/github-app.md). What a call may do is what the
+# App was given, on the repositories an organization's owner installed it
+# on, and never more than the person themselves may do there.
 apiVersion: gentianos.io/v1alpha1
 kind: ComponentProfile
 metadata:
@@ -20,16 +21,6 @@ spec:
   launch: none
   trustTier: certified
   version: "0.1.0"
-  secrets:
-    supplied:
-      - name: app
-        displayName: GitHub App
-        description: >-
-          The GitHub App people of this workspace sign in through: its
-          client ID and a client secret, from the App's page at GitHub.
-        fields:
-          - {key: client_id, valuePath: id, public: true}
-          - {key: client_secret, valuePath: secret, format: password}
   requires:
     platform: ">=0.5"
     privileges:
@@ -58,7 +49,7 @@ spec:
           signIn:
             oauth:
               issuer: https://github.com/login/oauth
-              client: app
+              deviceClient: Iv23liEey22YBtINabfd
           tools:
             - name: search-issues
               tool: search_issues

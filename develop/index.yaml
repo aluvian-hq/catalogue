@@ -61,7 +61,7 @@ entries:
 - name: github-agent-bridge-ee
   version: 0.1.0
   edition: ee
-  digest: sha256:93d0a4e8098f8e398f60b016fde02269ccc1d1c668ca0d68f48925fb239a2947
+  digest: sha256:adb6447ea9b5d87d0681789de9aed6b33c6e09f21691860384930e3a335b1f3a
   trustTier: certified
 - name: granola-agent-bridge-ee
   version: 0.1.0
