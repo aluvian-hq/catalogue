@@ -78,6 +78,11 @@ entries:
   edition: ee
   digest: sha256:294188169b46cf875daca8516328888c360532698758d53f33efc1c29f5aa8c5
   trustTier: certified
+- name: kubescape
+  version: 0.1.0
+  edition: pe
+  digest: sha256:530bd7cd89a4615dee49ac1eca48bf30919eb641e2c277cff1ce6ecd0d0f9971
+  trustTier: certified
 - name: locksmith-ee
   version: 0.1.0-main.ce98377
   edition: ee

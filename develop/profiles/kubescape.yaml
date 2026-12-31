@@ -1,0 +1,112 @@
+# kubescape: an action that runs a read-only posture scan of a cluster with
+# kubescape and reports what it found (aluvian-hq/cluster-provisioning,
+# docs/assess.md). It is handed the cluster's kubeconfig as a sealed input,
+# reads the cluster, changes nothing, runs no node (host) scan, and submits
+# its results nowhere. A process's step calls it once; the one-step
+# assessment graph in cluster-provisioning (process/kubescape.bpmn) is such a
+# process.
+#
+# It reads an arbitrary cluster with credentials the run is handed, so it does
+# not come with Voles: the tenant's administrator installs it and says who may
+# use it.
+#
+# The image is built by cluster-provisioning, a private package of
+# ghcr.io/aluvian-hq, pulled through registry.aluvian.io by a tenant that
+# holds this action; it is the same image as the rehearsal action. Its digest
+# is written here by hand: this one is the develop build of
+# cluster-provisioning f9f565f.
+apiVersion: gentianos.io/v1alpha1
+kind: ComponentProfile
+metadata:
+  name: kubescape
+  labels:
+    gentianos.io/profile-name: kubescape
+    gentianos.io/profile-edition: pe
+  annotations:
+    # Where the build's source is: the repository at the commit the digest
+    # below was built from.
+    gentianos.io/source: https://github.com/aluvian-hq/cluster-provisioning/tree/f9f565f0537641cee3e2881f9a9e7e8b14f636a1
+spec:
+  classes: [action]
+  # Nobody opens it: a process's step runs it.
+  launch: none
+  trustTier: certified
+  version: "0.1.0"
+  package:
+    images:
+      - repository: registry.aluvian.io/aluvian-hq/rehearsal
+        digest: sha256:2c44f0ecc2478002152a582ad32337ec3c15bdd123bdb8fe95af19f3ab067414
+  action:
+    # Reads the inputs on standard input, writes the outputs to standard
+    # output.
+    command: ["/opt/rehearsal/scripts/kubescape-action"]
+    # A scan fetches the frameworks' definitions and enumerates the whole
+    # cluster; a large cluster takes a few minutes.
+    deadlineSeconds: 1800
+    resources: {cpu: "1", memory: 2Gi}
+    inputs:
+      type: object
+      required: [kubeconfig]
+      properties:
+        # The cluster to scan, as a kubeconfig. A sealed input: a graph holds
+        # a reference to it, not the file, and the run is given it at the
+        # start. The action writes it to a run-private file and never quotes
+        # it in the answer.
+        kubeconfig: {type: string}
+        # The control frameworks to scan against, comma-separated.
+        frameworks: {type: string, default: "nsa,mitre,cis"}
+        # The context to use, when the kubeconfig has several.
+        kubeconfig_context: {type: string}
+    outputs:
+      type: object
+      properties:
+        # Whether the scan completed. The action answers with exit code 0
+        # whether the cluster passed or not, so a step tells "the scan found
+        # problems" (keep going) from "the scan could not run" (stop) by this.
+        ok: {type: boolean}
+        seconds: {type: integer}
+        # The overall compliance score, 0 to 100, and the score per framework.
+        complianceScore: {type: number}
+        frameworks:
+          type: array
+          items:
+            type: object
+            properties:
+              name: {type: string}
+              complianceScore: {type: number}
+        failedControls: {type: integer}
+        failedResources: {type: integer}
+        # Resources that failed, by severity, when kubescape reports it.
+        severities:
+          type: object
+          properties:
+            critical: {type: integer}
+            high: {type: integer}
+            medium: {type: integer}
+            low: {type: integer}
+        error: {type: string}
+        # A short Markdown summary of the result.
+        summary: {type: string}
+        # The scan's JSON report, the whole of it or its head.
+        report: {type: string}
+  requires:
+    platform: ">=0.5"
+    privileges:
+      egress:
+        - name: internet
+          reason: >-
+            Fetches the control frameworks' definitions over https, and reads
+            the cluster it scans: its Kubernetes API, on 6443 or, where the
+            provider serves it on a port of its own for every cluster, in the
+            node-port range 30000 to 32767. A network rule names addresses,
+            not hosts, and the scanned cluster's are handed in at the start,
+            not known here.
+          rule:
+            to:
+              - ipBlock:
+                  cidr: 0.0.0.0/0
+                  except: [10.0.0.0/8, 100.64.0.0/10, 127.0.0.0/8, 169.254.0.0/16, 172.16.0.0/12, 192.168.0.0/16]
+            ports:
+              - {protocol: TCP, port: 443}
+              - {protocol: TCP, port: 6443}
+              - {protocol: TCP, port: 30000, endPort: 32767}
